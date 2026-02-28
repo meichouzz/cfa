@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CFA Level 1 学习追踪 — He Ren | 2026年8月考期</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --primary: #1a3a5c; --primary-light: #2563a8;
+    --accent: #e8a020; --accent-light: #fbbf24;
+    --success: #16a34a; --success-light: #dcfce7;
+    --warning: #d97706; --warning-light: #fef3c7;
+    --danger: #dc2626; --danger-light: #fee2e2;
+    --gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-300:#d1d5db;
+    --gray-400:#9ca3af;--gray-500:#6b7280;--gray-600:#4b5563;--gray-700:#374151;
+    --gray-800:#1f2937;--gray-900:#111827;--white:#ffffff;
+    --shadow-sm:0 1px 2px rgba(0,0,0,.05);--shadow:0 1px 3px rgba(0,0,0,.1),0 1px 2px rgba(0,0,0,.06);
+    --shadow-md:0 4px 6px rgba(0,0,0,.07);--shadow-lg:0 10px 15px rgba(0,0,0,.1);
+    --radius:8px;--radius-lg:12px;
+  }
+  html{font-size:15px;scroll-behavior:smooth;}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB',sans-serif;background:var(--gray-100);color:var(--gray-800);line-height:1.6;min-height:100vh;}
+
+  /* HEADER */
+  .app-header{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-light) 100%);color:white;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;box-shadow:var(--shadow-lg);position:sticky;top:0;z-index:100;}
+  .app-header h1{font-size:1.25rem;font-weight:700;}
+  .app-header .subtitle{font-size:0.78rem;opacity:.8;margin-top:2px;}
+  .header-badges{display:flex;gap:10px;align-items:center;}
+  .countdown-box{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:8px 14px;text-align:center;}
+  .countdown-box .days{font-size:1.8rem;font-weight:800;line-height:1;}
+  .countdown-box .label{font-size:.68rem;opacity:.85;}
+  .time-alert{background:rgba(255,193,7,.2);border:1px solid rgba(255,193,7,.5);border-radius:8px;padding:8px 14px;font-size:.78rem;font-weight:600;color:#fef3c7;max-width:220px;text-align:center;}
+
+  /* NAV */
+  .nav-tabs{background:var(--white);border-bottom:1px solid var(--gray-200);display:flex;padding:0 20px;gap:2px;overflow-x:auto;position:sticky;top:72px;z-index:99;box-shadow:var(--shadow-sm);}
+  .nav-tab{padding:13px 16px;cursor:pointer;font-size:.85rem;font-weight:500;color:var(--gray-500);border-bottom:3px solid transparent;white-space:nowrap;transition:all .2s;user-select:none;}
+  .nav-tab:hover{color:var(--primary-light);}
+  .nav-tab.active{color:var(--primary);border-bottom-color:var(--primary);font-weight:600;}
+
+  .main-content{max-width:1200px;margin:0 auto;padding:22px 18px;}
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block;}
+
+  /* CARDS */
+  .card{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:18px 22px;margin-bottom:18px;}
+  .card-title{font-size:.95rem;font-weight:700;color:var(--gray-800);margin-bottom:14px;display:flex;align-items:center;gap:7px;}
+
+  /* STATS */
+  .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:20px;}
+  .stat-card{background:var(--white);border-radius:var(--radius-lg);padding:16px 18px;box-shadow:var(--shadow);border-left:4px solid var(--primary);}
+  .stat-card.accent{border-left-color:var(--accent);}
+  .stat-card.success{border-left-color:var(--success);}
+  .stat-card.warning{border-left-color:var(--warning);}
+  .stat-card.danger{border-left-color:var(--danger);}
+  .stat-card.purple{border-left-color:#7c3aed;}
+  .stat-value{font-size:1.8rem;font-weight:800;color:var(--gray-900);line-height:1;}
+  .stat-label{font-size:.76rem;color:var(--gray-500);margin-top:3px;}
+  .stat-sub{font-size:.72rem;color:var(--gray-400);margin-top:1px;}
+
+  /* PROGRESS */
+  .progress-wrap{margin:7px 0;}
+  .progress-label{display:flex;justify-content:space-between;font-size:.78rem;color:var(--gray-600);margin-bottom:3px;}
+  .progress-bar{height:8px;background:var(--gray-200);border-radius:99px;overflow:hidden;}
+  .progress-fill{height:100%;border-radius:99px;transition:width .5s ease;}
+  .fill-green{background:linear-gradient(90deg,#16a34a,#22c55e);}
+  .fill-blue{background:linear-gradient(90deg,#1a3a5c,#2563a8);}
+  .fill-orange{background:linear-gradient(90deg,#d97706,#f59e0b);}
+  .fill-red{background:linear-gradient(90deg,#dc2626,#ef4444);}
+  .fill-purple{background:linear-gradient(90deg,#7c3aed,#8b5cf6);}
+  .fill-teal{background:linear-gradient(90deg,#0891b2,#06b6d4);}
+
+  /* TIME ANALYSIS PANEL */
+  .time-analysis-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px;}
+  .time-scenario{border-radius:var(--radius-lg);padding:16px 18px;text-align:center;}
+  .time-scenario.conservative{background:#fef3c7;border:2px solid #f59e0b;}
+  .time-scenario.middle{background:#dbeafe;border:2px solid #3b82f6;}
+  .time-scenario.optimistic{background:#dcfce7;border:2px solid #22c55e;}
+  .time-scenario .hours{font-size:2.2rem;font-weight:800;line-height:1;}
+  .time-scenario .scenario-label{font-size:.78rem;font-weight:600;margin-top:4px;}
+  .time-scenario .scenario-desc{font-size:.72rem;color:var(--gray-600);margin-top:2px;}
+  .verdict-box{border-radius:var(--radius-lg);padding:16px 20px;margin-bottom:18px;}
+  .verdict-box.ok{background:#f0fdf4;border:2px solid #16a34a;}
+  .verdict-box.warn{background:#fffbeb;border:2px solid #f59e0b;}
+  .verdict-title{font-size:1rem;font-weight:700;margin-bottom:6px;}
+  .verdict-body{font-size:.85rem;color:var(--gray-700);line-height:1.7;}
+
+  /* SUBJECT TABLE */
+  .subject-table{width:100%;border-collapse:collapse;font-size:.83rem;}
+  .subject-table th{background:var(--gray-50);padding:9px 11px;text-align:left;font-weight:600;color:var(--gray-600);font-size:.76rem;text-transform:uppercase;letter-spacing:.4px;border-bottom:2px solid var(--gray-200);}
+  .subject-table td{padding:9px 11px;border-bottom:1px solid var(--gray-100);vertical-align:middle;}
+  .subject-table tr:last-child td{border-bottom:none;}
+  .subject-table tr:hover td{background:var(--gray-50);}
+  .badge{display:inline-block;padding:2px 7px;border-radius:99px;font-size:.7rem;font-weight:600;}
+  .badge-red{background:var(--danger-light);color:var(--danger);}
+  .badge-orange{background:var(--warning-light);color:var(--warning);}
+  .badge-green{background:var(--success-light);color:var(--success);}
+  .badge-blue{background:#dbeafe;color:#1d4ed8;}
+  .badge-gray{background:var(--gray-100);color:var(--gray-600);}
+  .badge-purple{background:#ede9fe;color:#7c3aed;}
+
+  /* WEEK PLAN */
+  .week-nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px;}
+  .week-nav button{padding:6px 12px;background:var(--gray-100);border:1px solid var(--gray-200);border-radius:var(--radius);cursor:pointer;font-size:.83rem;transition:all .2s;}
+  .week-nav button:hover{background:var(--gray-200);}
+  .week-label{font-weight:600;font-size:.88rem;color:var(--gray-700);min-width:160px;text-align:center;}
+  .day-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;}
+  .day-card{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);padding:10px;min-height:120px;}
+  .day-card.today{border-color:var(--primary-light);box-shadow:0 0 0 2px rgba(37,99,168,.15);}
+  .day-card.weekend{background:#fafbff;}
+  .day-card.sprint{background:#fff7ed;}
+  .day-card.sprint.weekend{background:#fef3c7;}
+  .day-name{font-size:.72rem;font-weight:700;color:var(--gray-500);text-transform:uppercase;}
+  .day-date{font-size:.82rem;font-weight:600;color:var(--gray-800);margin:2px 0 6px;}
+  .day-task{font-size:.75rem;color:var(--gray-600);line-height:1.4;margin-bottom:5px;}
+  .day-target{font-size:.7rem;font-weight:600;}
+  .day-target.normal{color:var(--primary-light);}
+  .day-target.sprint{color:var(--warning);}
+  .day-log{margin-top:7px;display:flex;align-items:center;gap:3px;}
+  .day-log input{width:48px;padding:3px 5px;border:1px solid var(--gray-300);border-radius:4px;font-size:.75rem;text-align:center;}
+  .day-log label{font-size:.7rem;color:var(--gray-500);}
+  .save-btn{padding:3px 7px;background:var(--primary);color:white;border:none;border-radius:4px;font-size:.7rem;cursor:pointer;}
+  .save-btn:hover{background:var(--primary-light);}
+
+  /* LOG */
+  .log-form{display:grid;grid-template-columns:1fr 1fr 1fr 2fr auto;gap:9px;align-items:end;margin-bottom:18px;}
+  .form-group label{display:block;font-size:.76rem;font-weight:600;color:var(--gray-600);margin-bottom:3px;}
+  .form-group input,.form-group select{width:100%;padding:7px 10px;border:1px solid var(--gray-300);border-radius:var(--radius);font-size:.83rem;color:var(--gray-700);background:white;}
+  .form-group input:focus,.form-group select:focus{outline:none;border-color:var(--primary-light);box-shadow:0 0 0 3px rgba(37,99,168,.1);}
+  .btn{padding:8px 16px;border:none;border-radius:var(--radius);font-size:.83rem;font-weight:600;cursor:pointer;transition:all .2s;}
+  .btn-primary{background:var(--primary);color:white;}
+  .btn-primary:hover{background:var(--primary-light);}
+  .btn-danger{background:var(--danger-light);color:var(--danger);}
+  .btn-danger:hover{background:var(--danger);color:white;}
+  .btn-sm{padding:4px 9px;font-size:.76rem;}
+  .log-table{width:100%;border-collapse:collapse;font-size:.82rem;}
+  .log-table th{background:var(--gray-50);padding:8px 11px;text-align:left;font-weight:600;color:var(--gray-600);font-size:.74rem;text-transform:uppercase;border-bottom:2px solid var(--gray-200);}
+  .log-table td{padding:8px 11px;border-bottom:1px solid var(--gray-100);}
+  .log-table tr:hover td{background:var(--gray-50);}
+
+  /* SUBJECTS */
+  .subject-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;}
+  .subject-card{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow);overflow:hidden;}
+  .subject-card-header{padding:12px 16px;color:white;}
+  .subject-card-header h3{font-size:.9rem;font-weight:700;}
+  .subject-card-header .weight{font-size:.74rem;opacity:.85;margin-top:2px;}
+  .subject-card-body{padding:12px 16px;}
+  .subject-card-body .resource{font-size:.78rem;color:var(--gray-600);margin-bottom:5px;}
+  .check-item{display:flex;align-items:center;gap:7px;padding:4px 0;border-bottom:1px solid var(--gray-100);}
+  .check-item:last-child{border-bottom:none;}
+  .check-item input[type="checkbox"]{width:14px;height:14px;cursor:pointer;accent-color:var(--primary);}
+  .check-item label{font-size:.78rem;color:var(--gray-700);cursor:pointer;flex:1;}
+  .check-item label.done{text-decoration:line-through;color:var(--gray-400);}
+
+  /* MONTHLY */
+  .month-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+  .month-header{text-align:center;font-size:.7rem;font-weight:700;color:var(--gray-500);padding:5px 0;text-transform:uppercase;}
+  .month-day{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:5px;font-size:.73rem;cursor:pointer;transition:all .15s;border:1px solid transparent;}
+  .month-day:hover{border-color:var(--primary-light);}
+  .month-day.today{background:var(--primary);color:white;font-weight:700;}
+  .month-day.has-log{background:#dbeafe;color:var(--primary);font-weight:600;}
+  .month-day.has-log.today{background:var(--primary);color:white;}
+  .month-day .day-num{font-weight:600;}
+  .month-day .day-hrs{font-size:.6rem;color:var(--gray-500);}
+  .month-day.has-log .day-hrs{color:var(--primary-light);}
+  .month-day.today .day-hrs{color:rgba(255,255,255,.8);}
+  .month-day.empty{opacity:0;pointer-events:none;}
+
+  /* CHART */
+  .chart-container{position:relative;height:200px;margin:12px 0;}
+
+  /* PHASE TIMELINE */
+  .phase-timeline{position:relative;padding-left:26px;}
+  .phase-timeline::before{content:'';position:absolute;left:9px;top:0;bottom:0;width:2px;background:var(--gray-200);}
+  .phase-item{position:relative;margin-bottom:22px;}
+  .phase-dot{position:absolute;left:-21px;top:4px;width:14px;height:14px;border-radius:50%;border:3px solid white;box-shadow:0 0 0 2px var(--gray-300);}
+  .phase-dot.active{background:var(--primary);box-shadow:0 0 0 2px var(--primary);}
+  .phase-dot.done{background:var(--success);box-shadow:0 0 0 2px var(--success);}
+  .phase-dot.pending{background:var(--gray-300);}
+  .phase-title{font-weight:700;font-size:.92rem;color:var(--gray-800);}
+  .phase-dates{font-size:.76rem;color:var(--gray-500);margin:2px 0 7px;}
+
+  /* MISC */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  @media(max-width:900px){.two-col{grid-template-columns:1fr;}.time-analysis-grid{grid-template-columns:1fr;}.day-grid{grid-template-columns:repeat(2,1fr);}.log-form{grid-template-columns:1fr 1fr;}}
+  .tip-box{background:#eff6ff;border:1px solid #bfdbfe;border-radius:var(--radius);padding:11px 14px;font-size:.81rem;color:#1e40af;margin-bottom:14px;}
+  .warn-box{background:#fffbeb;border:1px solid #fcd34d;border-radius:var(--radius);padding:11px 14px;font-size:.81rem;color:#92400e;margin-bottom:14px;}
+  .text-muted{color:var(--gray-500);font-size:.83rem;}
+  .flex{display:flex;}.items-center{align-items:center;}.gap-8{gap:8px;}.justify-between{justify-content:space-between;}
+  .toast{position:fixed;bottom:22px;right:22px;background:var(--gray-900);color:white;padding:11px 18px;border-radius:var(--radius);font-size:.83rem;box-shadow:var(--shadow-lg);z-index:999;transform:translateY(80px);opacity:0;transition:all .3s;}
+  .toast.show{transform:translateY(0);opacity:1;}
+  .toast.success{background:var(--success);}
+  code{background:var(--gray-100);padding:1px 5px;border-radius:3px;font-size:.82rem;}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div>
+    <h1>📊 CFA Level 1 学习追踪系统</h1>
+    <div class="subtitle">He Ren &nbsp;·&nbsp; 目标考期：2026年8月18-24日 &nbsp;·&nbsp; 数据自动保存至本地</div>
+  </div>
+  <div class="header-badges">
+    <div class="time-alert">⚠️ 总可用时间约 157h<br>需高效利用，弱项优先</div>
+    <div class="countdown-box">
+      <div class="days" id="countdown-days">—</div>
+      <div class="label">距考试天数</div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-tabs">
+  <div class="nav-tab active" onclick="switchTab('dashboard')">📈 总览仪表盘</div>
+  <div class="nav-tab" onclick="switchTab('timeanalysis')">⏳ 时间分析</div>
+  <div class="nav-tab" onclick="switchTab('weekly')">📅 每周计划</div>
+  <div class="nav-tab" onclick="switchTab('monthly')">🗓 月度视图</div>
+  <div class="nav-tab" onclick="switchTab('log')">⏱ 记录学习</div>
+  <div class="nav-tab" onclick="switchTab('subjects')">📚 科目进度</div>
+  <div class="nav-tab" onclick="switchTab('plan')">🗺 完整计划</div>
+</nav>
+
+<div class="main-content">
+
+<!-- ===== DASHBOARD ===== -->
+<div id="tab-dashboard" class="tab-panel active">
+  <div class="warn-box">
+    <strong>⚠️ 时间预警：</strong>您的总可用学习时间约为 <strong>148–166 小时</strong>（工作日30分钟/天，周末1小时/天；最后两个月工作日1小时/天，周末2-3小时/天）。作为二次备考考生此时间<strong>勉强足够</strong>，但必须严格执行弱项优先策略，不能平均分配时间。
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-value" id="stat-total-hours">0</div><div class="stat-label">累计学习小时</div><div class="stat-sub">目标 157 小时</div></div>
+    <div class="stat-card accent"><div class="stat-value" id="stat-this-week">0</div><div class="stat-label">本周学习小时</div><div class="stat-sub" id="stat-week-target-label">目标 4.5h/周</div></div>
+    <div class="stat-card success"><div class="stat-value" id="stat-streak">0</div><div class="stat-label">连续学习天数</div><div class="stat-sub">保持每日习惯</div></div>
+    <div class="stat-card warning"><div class="stat-value" id="stat-current-week">1</div><div class="stat-label">当前备考周次</div><div class="stat-sub">共 25 周</div></div>
+    <div class="stat-card danger"><div class="stat-value" id="stat-days-left">—</div><div class="stat-label">剩余天数</div><div class="stat-sub">2026年8月18日</div></div>
+    <div class="stat-card purple"><div class="stat-value" id="stat-pace">—</div><div class="stat-label">学习节奏</div><div class="stat-sub" id="stat-pace-sub">h/天（目标）</div></div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">📊 整体进度</div>
+      <div class="progress-wrap">
+        <div class="progress-label"><span>总学习进度</span><span id="overall-pct">0%</span></div>
+        <div class="progress-bar"><div class="progress-fill fill-blue" id="overall-bar" style="width:0%"></div></div>
+      </div>
+      <div class="progress-wrap" style="margin-top:8px;">
+        <div class="progress-label"><span>本周进度</span><span id="week-pct">0%</span></div>
+        <div class="progress-bar"><div class="progress-fill fill-green" id="week-bar" style="width:0%"></div></div>
+      </div>
+      <div class="progress-wrap" style="margin-top:8px;">
+        <div class="progress-label"><span>备考时间消耗</span><span id="time-pct">0%</span></div>
+        <div class="progress-bar"><div class="progress-fill fill-orange" id="time-bar" style="width:0%"></div></div>
+      </div>
+      <div style="margin-top:12px;padding:10px;background:var(--gray-50);border-radius:8px;font-size:.8rem;color:var(--gray-600);">
+        <strong>节奏检查：</strong> 若"总学习进度"落后于"备考时间消耗"超过 10%，需要加快学习节奏。
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">🎯 当前阶段任务</div>
+      <div id="current-phase-info"></div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">📉 各科目得分率（上次考试）</div>
+      <div class="chart-container"><canvas id="scoreChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">⏰ 近7天学习记录</div>
+      <div class="chart-container"><canvas id="weekChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⚡ 科目优先级与进度</div>
+    <table class="subject-table">
+      <thead><tr><th>科目</th><th>权重</th><th>上次得分</th><th>优先级</th><th>分配时间</th><th>学习进度</th><th>状态</th></tr></thead>
+      <tbody id="subject-overview-table"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===== TIME ANALYSIS ===== -->
+<div id="tab-timeanalysis" class="tab-panel">
+  <div class="card">
+    <div class="card-title">⏳ 可用学习时间精确计算</div>
+    <div class="time-analysis-grid">
+      <div class="time-scenario conservative">
+        <div class="hours" style="color:#d97706;">148h</div>
+        <div class="scenario-label">保守估算</div>
+        <div class="scenario-desc">周末冲刺 2h/天</div>
+      </div>
+      <div class="time-scenario middle">
+        <div class="hours" style="color:#2563a8;">157h</div>
+        <div class="scenario-label">中间估算</div>
+        <div class="scenario-desc">周末冲刺 2.5h/天</div>
+      </div>
+      <div class="time-scenario optimistic">
+        <div class="hours" style="color:#16a34a;">166h</div>
+        <div class="scenario-label">乐观估算</div>
+        <div class="scenario-desc">周末冲刺 3h/天</div>
+      </div>
+    </div>
+
+    <div class="verdict-box ok">
+      <div class="verdict-title">✅ 结论：时间勉强足够，但需高效执行</div>
+      <div class="verdict-body">
+        CFA Institute 建议首次备考约需 <strong>300 小时</strong>，但您是<strong>二次备考考生</strong>，上次成绩已非常接近通过线，知识框架基本具备。学术研究和考生经验表明，二次备考通常需要 <strong>150–200 小时</strong>的针对性复习即可通过。您的可用时间（148–166小时）处于这一区间的下限，属于<strong>勉强足够</strong>的范畴。
+        <br><br>
+        关键前提：<strong>必须将 80% 的时间集中在 FSA、Equity、QM、Corporate Issuers 四个弱项上</strong>，而非平均分配给所有科目。衍生品（上次~80%）、另类投资（~72%）等强项只需在冲刺期快速复习维持即可。
+      </div>
+    </div>
+
+    <div class="card-title" style="margin-top:4px;">📅 时间分配明细</div>
+    <table class="subject-table">
+      <thead><tr><th>时间段</th><th>日期范围</th><th>工作日</th><th>周末</th><th>周小时</th><th>阶段总计</th></tr></thead>
+      <tbody>
+        <tr><td><strong>普通期</strong></td><td>3月2日 — 6月17日</td><td>30分钟/天</td><td>1小时/天</td><td>~4.5h</td><td><strong>69h</strong></td></tr>
+        <tr><td><strong>冲刺期</strong></td><td>6月18日 — 8月17日</td><td>1小时/天</td><td>2-3小时/天</td><td>~10h</td><td><strong>88h</strong></td></tr>
+        <tr style="background:var(--gray-50);font-weight:700;"><td>合计</td><td>3月2日 — 8月17日</td><td>—</td><td>—</td><td>—</td><td>148–166h</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📊 月度可用时间分布</div>
+    <div class="chart-container" style="height:220px;"><canvas id="availableTimeChart"></canvas></div>
+    <div style="margin-top:12px;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;text-align:center;font-size:.78rem;">
+      <div style="background:#dbeafe;border-radius:6px;padding:8px;"><div style="font-weight:700;color:#1d4ed8;">19h</div><div style="color:var(--gray-500);">3月</div></div>
+      <div style="background:#dbeafe;border-radius:6px;padding:8px;"><div style="font-weight:700;color:#1d4ed8;">19h</div><div style="color:var(--gray-500);">4月</div></div>
+      <div style="background:#dbeafe;border-radius:6px;padding:8px;"><div style="font-weight:700;color:#1d4ed8;">20.5h</div><div style="color:var(--gray-500);">5月</div></div>
+      <div style="background:#fef3c7;border-radius:6px;padding:8px;"><div style="font-weight:700;color:#d97706;">29.5h</div><div style="color:var(--gray-500);">6月 ⚡</div></div>
+      <div style="background:#fef3c7;border-radius:6px;padding:8px;"><div style="font-weight:700;color:#d97706;">43h</div><div style="color:var(--gray-500);">7月 ⚡</div></div>
+      <div style="background:#fef3c7;border-radius:6px;padding:8px;"><div style="font-weight:700;color:#d97706;">26h</div><div style="color:var(--gray-500);">8月 ⚡</div></div>
+    </div>
+    <div style="margin-top:10px;font-size:.78rem;color:var(--gray-500);">⚡ = 冲刺期（时间显著增加）</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🎯 科目时间分配建议（基于 157h 总时间）</div>
+    <div class="warn-box">
+      <strong>核心原则：</strong> 弱项（FSA + Equity + QM + Corp）合计权重约 37-46%，但上次得分率仅约 53%，是最大失分来源。必须将 <strong>~80h（约51%）</strong> 的时间投入这四个科目。
+    </div>
+    <table class="subject-table">
+      <thead><tr><th>科目</th><th>上次得分</th><th>权重</th><th>建议分配时间</th><th>占总时间</th><th>学习策略</th></tr></thead>
+      <tbody>
+        <tr style="background:#fff5f5;"><td><strong>财务报表分析 (FSA)</strong></td><td style="color:var(--danger);font-weight:700;">55%</td><td>11-14%</td><td><strong>30h</strong></td><td>19%</td><td>以题代学，反向学习</td></tr>
+        <tr style="background:#fff5f5;"><td><strong>权益投资 (Equity)</strong></td><td style="color:var(--danger);font-weight:700;">52%</td><td>11-14%</td><td><strong>25h</strong></td><td>16%</td><td>以题代学，反向学习</td></tr>
+        <tr style="background:#fff5f5;"><td><strong>数量方法 (QM)</strong></td><td style="color:var(--danger);font-weight:700;">55%</td><td>6-9%</td><td><strong>15h</strong></td><td>10%</td><td>以题代学，反向学习</td></tr>
+        <tr style="background:#fff5f5;"><td><strong>公司发行人 (Corp.)</strong></td><td style="color:var(--danger);font-weight:700;">50%</td><td>6-9%</td><td><strong>10h</strong></td><td>6%</td><td>以题代学，反向学习</td></tr>
+        <tr><td><strong>固定收益 (FI)</strong></td><td style="color:var(--warning);font-weight:700;">65%</td><td>11-14%</td><td><strong>20h</strong></td><td>13%</td><td>快速过视频+LES练习</td></tr>
+        <tr><td><strong>道德 (Ethics)</strong></td><td style="color:var(--success);font-weight:700;">75%</td><td>15-20%</td><td><strong>20h</strong></td><td>13%</td><td>每日碎片时间做案例题</td></tr>
+        <tr><td><strong>经济学 (Economics)</strong></td><td style="color:var(--success);font-weight:700;">72%</td><td>6-9%</td><td><strong>10h</strong></td><td>6%</td><td>快速过视频+LES练习</td></tr>
+        <tr><td><strong>投资组合管理 (PM)</strong></td><td style="color:var(--warning);font-weight:700;">60%</td><td>8-12%</td><td><strong>10h</strong></td><td>6%</td><td>快速过视频+LES练习</td></tr>
+        <tr><td><strong>衍生品 (Derivatives)</strong></td><td style="color:var(--success);font-weight:700;">80%</td><td>5-8%</td><td><strong>7h</strong></td><td>5%</td><td>维持，快速复习</td></tr>
+        <tr><td><strong>另类投资 (Alt. Inv.)</strong></td><td style="color:var(--success);font-weight:700;">72%</td><td>7-10%</td><td><strong>7h</strong></td><td>5%</td><td>维持，快速复习</td></tr>
+        <tr><td><strong>模考与综合复习</strong></td><td>—</td><td>—</td><td><strong>3h</strong></td><td>2%</td><td>冲刺期官方模考</td></tr>
+        <tr style="background:var(--gray-50);font-weight:700;"><td>合计</td><td>—</td><td>—</td><td>157h</td><td>100%</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===== WEEKLY PLAN ===== -->
+<div id="tab-weekly" class="tab-panel">
+  <div class="week-nav">
+    <button onclick="changeWeek(-1)">← 上一周</button>
+    <div class="week-label" id="week-label">第1周</div>
+    <button onclick="changeWeek(1)">下一周 →</button>
+    <button class="btn btn-primary btn-sm" onclick="goToCurrentWeek()">回到本周</button>
+  </div>
+  <div class="card" id="week-overview-card"><div id="week-plan-info"></div></div>
+  <div class="card">
+    <div class="card-title">📅 本周每日安排</div>
+    <div class="day-grid" id="day-grid"></div>
+  </div>
+  <div class="card">
+    <div class="card-title">📖 本周学习资源</div>
+    <div id="week-resources"></div>
+  </div>
+</div>
+
+<!-- ===== MONTHLY ===== -->
+<div id="tab-monthly" class="tab-panel">
+  <div class="week-nav" style="margin-bottom:18px;">
+    <button onclick="changeMonth(-1)">← 上月</button>
+    <div class="week-label" id="month-label">2026年3月</div>
+    <button onclick="changeMonth(1)">下月 →</button>
+  </div>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">🗓 月度日历</div>
+      <div class="month-grid" id="month-calendar"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">📊 本月统计</div>
+      <div id="month-stats"></div>
+      <div class="chart-container" style="height:160px;margin-top:14px;"><canvas id="monthChart"></canvas></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== LOG ===== -->
+<div id="tab-log" class="tab-panel">
+  <div class="card">
+    <div class="card-title">➕ 记录今日学习</div>
+    <div class="log-form">
+      <div class="form-group"><label>日期</label><input type="date" id="log-date"></div>
+      <div class="form-group"><label>科目</label>
+        <select id="log-subject">
+          <option value="FSA">财务报表分析 (FSA)</option>
+          <option value="Equity">权益投资 (Equity)</option>
+          <option value="Corp">公司发行人 (Corp.)</option>
+          <option value="QM">数量方法 (QM)</option>
+          <option value="FI">固定收益 (FI)</option>
+          <option value="Ethics">道德 (Ethics)</option>
+          <option value="Economics">经济学 (Economics)</option>
+          <option value="Derivatives">衍生品 (Derivatives)</option>
+          <option value="AI">另类投资 (Alt. Inv.)</option>
+          <option value="PM">投资组合管理 (PM)</option>
+          <option value="Mock">模拟考试</option>
+          <option value="Review">综合复习</option>
+        </select>
+      </div>
+      <div class="form-group"><label>时长（小时）</label><input type="number" id="log-hours" min="0.25" max="12" step="0.25" placeholder="例如 0.5"></div>
+      <div class="form-group"><label>备注</label><input type="text" id="log-note" placeholder="例如：FSA 存货分析，LES练习题"></div>
+      <div class="form-group"><label>&nbsp;</label><button class="btn btn-primary" onclick="addLog()">记录</button></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title flex justify-between items-center">
+      <span>📋 学习记录历史</span>
+      <div class="flex gap-8">
+        <select id="filter-subject" onchange="renderLogTable()" style="padding:4px 8px;border:1px solid var(--gray-300);border-radius:6px;font-size:.8rem;">
+          <option value="">全部科目</option>
+          <option value="FSA">FSA</option><option value="Equity">Equity</option>
+          <option value="Corp">Corp.</option><option value="QM">QM</option>
+          <option value="FI">FI</option><option value="Ethics">Ethics</option>
+          <option value="Economics">Economics</option><option value="Derivatives">Derivatives</option>
+          <option value="AI">Alt. Inv.</option><option value="PM">PM</option>
+          <option value="Mock">Mock</option><option value="Review">Review</option>
+        </select>
+        <button class="btn btn-sm" onclick="exportCSV()" style="background:var(--gray-100);border:1px solid var(--gray-300);">导出 CSV</button>
+      </div>
+    </div>
+    <table class="log-table">
+      <thead><tr><th>日期</th><th>科目</th><th>时长</th><th>备注</th><th>操作</th></tr></thead>
+      <tbody id="log-table-body"></tbody>
+    </table>
+    <div id="log-empty" class="text-muted" style="text-align:center;padding:22px;display:none;">暂无记录，开始记录您的第一次学习吧！</div>
+  </div>
+</div>
+
+<!-- ===== SUBJECTS ===== -->
+<div id="tab-subjects" class="tab-panel">
+  <div class="tip-box"><strong>💡 使用说明：</strong> 勾选已完成的学习任务，进度将自动保存。优先完成红色标注的弱项科目。</div>
+  <div class="subject-grid" id="subject-grid"></div>
+</div>
+
+<!-- ===== PLAN ===== -->
+<div id="tab-plan" class="tab-panel">
+  <div class="card">
+    <div class="card-title">🗺 25周备考路线图（时间优化版）</div>
+    <div class="warn-box"><strong>⚠️ 时间优化策略：</strong> 基于您 157h 的总可用时间，本计划采用<strong>弱项优先、以题代学</strong>的策略。普通期（第1-16周）集中攻克四个弱项；冲刺期（第17-25周）快速覆盖其余科目并进行模考冲刺。</div>
+    <div class="phase-timeline" id="phase-timeline"></div>
+  </div>
+  <div class="card">
+    <div class="card-title">📐 时间投入规划（基于实际可用时间）</div>
+    <table class="subject-table">
+      <thead><tr><th>阶段</th><th>周次</th><th>工作日/天</th><th>周末/天</th><th>周小时</th><th>阶段总计</th></tr></thead>
+      <tbody>
+        <tr><td><strong>普通期：弱项攻坚</strong></td><td>第1-16周</td><td>30分钟</td><td>1小时</td><td>4.5h</td><td><strong>~72h</strong></td></tr>
+        <tr><td><strong>冲刺期：全面覆盖+模考</strong></td><td>第17-25周</td><td>1小时</td><td>2-3小时</td><td>~10h</td><td><strong>~85h</strong></td></tr>
+        <tr style="background:var(--gray-50);font-weight:700;"><td>合计</td><td>25周</td><td>—</td><td>—</td><td>—</td><td>约 157h</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <div class="card-title">📌 核心公式速查</div>
+    <div class="two-col">
+      <div>
+        <h4 style="font-size:.88rem;font-weight:700;color:var(--primary);margin-bottom:8px;">数量方法 (QM)</h4>
+        <div style="font-size:.8rem;line-height:2;color:var(--gray-700);">
+          <div>样本均值：<code>X̄ = Σxᵢ / n</code></div>
+          <div>置信区间：<code>X̄ ± t(α/2) × s/√n</code></div>
+          <div>回归系数：<code>β₁ = Σ(Xᵢ-X̄)(Yᵢ-Ȳ) / Σ(Xᵢ-X̄)²</code></div>
+        </div>
+        <h4 style="font-size:.88rem;font-weight:700;color:var(--primary);margin:12px 0 8px;">固定收益 (FI)</h4>
+        <div style="font-size:.8rem;line-height:2;color:var(--gray-700);">
+          <div>债券定价：<code>P = Σ C/(1+r)ᵗ + FV/(1+r)ⁿ</code></div>
+          <div>修正久期：<code>D_mod = D_Mac / (1+r)</code></div>
+          <div>价格变化：<code>ΔP ≈ -D_mod × P × Δr + ½ × Cvx × P × (Δr)²</code></div>
+        </div>
+      </div>
+      <div>
+        <h4 style="font-size:.88rem;font-weight:700;color:var(--primary);margin-bottom:8px;">权益投资 (Equity)</h4>
+        <div style="font-size:.8rem;line-height:2;color:var(--gray-700);">
+          <div>Gordon增长模型：<code>P₀ = D₁ / (r - g)</code></div>
+          <div>CAPM：<code>E(Rᵢ) = Rf + β[E(Rm) - Rf]</code></div>
+          <div>合理P/E：<code>P/E = (1-b) / (r-g)</code></div>
+        </div>
+        <h4 style="font-size:.88rem;font-weight:700;color:var(--primary);margin:12px 0 8px;">投资组合 (PM)</h4>
+        <div style="font-size:.8rem;line-height:2;color:var(--gray-700);">
+          <div>组合方差：<code>σ²p = w₁²σ₁² + w₂²σ₂² + 2w₁w₂σ₁σ₂ρ</code></div>
+          <div>Sharpe比率：<code>SR = (Rp - Rf) / σp</code></div>
+          <div>WACC：<code>WACC = wd×rd×(1-t) + we×re</code></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end main-content -->
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+// =============================================
+//  CONSTANTS
+// =============================================
+const EXAM_DATE   = new Date('2026-08-18');
+const PLAN_START  = new Date('2026-03-02');
+const SPRINT_START = new Date('2026-06-18'); // last ~2 months
+
+// Per-week target hours (based on actual time constraints)
+function getWeekTarget(weekNum) {
+  // Week 16 is transitional (part normal, part sprint)
+  if (weekNum >= 17) return 10.0; // sprint: 5×1h + 2×2.5h = 10h
+  return 4.5; // normal: 5×0.5h + 2×1h = 4.5h
+}
+
+function getDayTarget(dateObj) {
+  const isSprint = dateObj >= SPRINT_START;
+  const isWeekend = dateObj.getDay() === 0 || dateObj.getDay() === 6;
+  if (isSprint) return isWeekend ? 2.5 : 1.0;
+  return isWeekend ? 1.0 : 0.5;
+}
+
+const SUBJECTS = [
+  { id:'FSA',         name:'财务报表分析',   nameEn:'FSA',         weight:'11-14%', weightMid:12.5, lastScore:55, priority:'critical', color:'#dc2626', weeks:'1-5',   allocHours:30 },
+  { id:'Equity',      name:'权益投资',        nameEn:'Equity',      weight:'11-14%', weightMid:12.5, lastScore:52, priority:'critical', color:'#ea580c', weeks:'6-9',   allocHours:25 },
+  { id:'QM',          name:'数量方法',        nameEn:'QM',          weight:'6-9%',   weightMid:7.5,  lastScore:55, priority:'high',     color:'#ca8a04', weeks:'10-12', allocHours:15 },
+  { id:'Corp',        name:'公司发行人',       nameEn:'Corp.',       weight:'6-9%',   weightMid:7.5,  lastScore:50, priority:'high',     color:'#d97706', weeks:'13-14', allocHours:10 },
+  { id:'FI',          name:'固定收益',         nameEn:'Fixed Income',weight:'11-14%', weightMid:12.5, lastScore:65, priority:'medium',   color:'#2563eb', weeks:'17',    allocHours:20 },
+  { id:'Ethics',      name:'道德与职业准则',   nameEn:'Ethics',      weight:'15-20%', weightMid:17.5, lastScore:75, priority:'high',     color:'#7c3aed', weeks:'18',    allocHours:20 },
+  { id:'Economics',   name:'经济学',           nameEn:'Economics',   weight:'6-9%',   weightMid:7.5,  lastScore:72, priority:'medium',   color:'#0891b2', weeks:'19',    allocHours:10 },
+  { id:'PM',          name:'投资组合管理',     nameEn:'PM',          weight:'8-12%',  weightMid:10,   lastScore:60, priority:'medium',   color:'#0284c7', weeks:'19',    allocHours:10 },
+  { id:'Derivatives', name:'衍生品',           nameEn:'Derivatives', weight:'5-8%',   weightMid:6.5,  lastScore:80, priority:'low',      color:'#16a34a', weeks:'19',    allocHours:7  },
+  { id:'AI',          name:'另类投资',         nameEn:'Alt. Inv.',   weight:'7-10%',  weightMid:8.5,  lastScore:72, priority:'low',      color:'#059669', weeks:'19',    allocHours:7  },
+];
+
+const WEEK_PLANS = [
+  { week:1,  phase:1, subject:'FSA',     focus:'FSA — 三大报表结构与联系',          weekdayTask:'做LES练习题（三大报表章节），遇错题看王牌陈视频',       weekendTask:'系统完成三大报表LES练习，整理错题',          strategy:'以题代学' },
+  { week:2,  phase:1, subject:'FSA',     focus:'FSA — 比率分析（流动性/盈利能力）',  weekdayTask:'做LES练习题（比率分析），遇错题看视频',                weekendTask:'完成比率分析全部LES练习，整理公式',          strategy:'以题代学' },
+  { week:3,  phase:1, subject:'FSA',     focus:'FSA — 存货与长期资产',              weekdayTask:'做LES练习题（存货/折旧），遇错题看视频',                weekendTask:'完成存货+长期资产LES练习，整理错题',         strategy:'以题代学' },
+  { week:4,  phase:1, subject:'FSA',     focus:'FSA — 所得税与非流动负债',          weekdayTask:'做LES练习题（递延税/债券摊销），遇错题看视频',          weekendTask:'完成所得税+负债LES练习，整理错题',           strategy:'以题代学' },
+  { week:5,  phase:1, subject:'FSA',     focus:'FSA — 综合复习与财务报告质量',      weekdayTask:'重做FSA所有错题，确认理解',                            weekendTask:'完成FSA考纲题目详解，做FSA专项模拟题',       strategy:'复盘巩固' },
+  { week:6,  phase:1, subject:'Equity',  focus:'Equity — 市场效率与证券市场结构',   weekdayTask:'做LES练习题（市场效率），遇错题看Wen老师视频',          weekendTask:'完成市场效率+市场结构LES练习',               strategy:'以题代学' },
+  { week:7,  phase:1, subject:'Equity',  focus:'Equity — 行业分析与公司分析',       weekdayTask:'做LES练习题（行业/公司分析），遇错题看视频',            weekendTask:'完成行业+公司分析LES练习，整理框架',         strategy:'以题代学' },
+  { week:8,  phase:1, subject:'Equity',  focus:'Equity — DDM与FCFE估值模型',        weekdayTask:'做LES练习题（DDM/FCFE），遇错题看视频',                weekendTask:'完成DDM+FCFE LES练习，整理估值公式',         strategy:'以题代学' },
+  { week:9,  phase:1, subject:'Equity',  focus:'Equity — 相对估值法与综合复习',     weekdayTask:'做LES练习题（P/E, P/B, EV/EBITDA），遇错题看视频',    weekendTask:'完成Equity考纲题目详解，做Equity专项模拟',   strategy:'复盘巩固' },
+  { week:10, phase:1, subject:'QM',      focus:'QM — 概率论与统计推断',             weekdayTask:'做LES练习题（概率/置信区间），遇错题看王牌陈视频',      weekendTask:'完成概率+统计推断LES练习',                   strategy:'以题代学' },
+  { week:11, phase:1, subject:'QM',      focus:'QM — 假设检验与回归分析',           weekdayTask:'做LES练习题（T检验/回归），遇错题看视频，亲手推导',     weekendTask:'完成假设检验+回归LES练习，整理公式表',       strategy:'以题代学' },
+  { week:12, phase:1, subject:'QM',      focus:'QM — 综合复习与时间序列',           weekdayTask:'重做QM所有错题',                                      weekendTask:'完成QM考纲题目详解，做QM专项模拟',           strategy:'复盘巩固' },
+  { week:13, phase:1, subject:'Corp',    focus:'Corp. — 资本预算与资本结构',        weekdayTask:'做LES练习题（NPV/IRR/MM定理），遇错题看Zion视频',      weekendTask:'完成资本预算+资本结构LES练习',               strategy:'以题代学' },
+  { week:14, phase:1, subject:'Corp',    focus:'Corp. — 公司治理与综合复习',        weekdayTask:'做LES练习题（公司治理/股利），遇错题看视频',            weekendTask:'完成Corp.全部LES练习+考纲题目详解',          strategy:'以题代学' },
+  { week:15, phase:1, subject:'Review',  focus:'弱项第一轮复盘 (FSA+Equity)',       weekdayTask:'重做FSA和Equity的所有错题（各15分钟）',                weekendTask:'完成FSA+Equity综合模拟题（约60题）',         strategy:'复盘检验' },
+  { week:16, phase:1, subject:'Review',  focus:'弱项第一轮复盘 (QM+Corp)',          weekdayTask:'重做QM和Corp的所有错题',                              weekendTask:'完成QM+Corp综合模拟题，准备进入冲刺期',      strategy:'复盘检验' },
+  { week:17, phase:2, subject:'FI',      focus:'固定收益 — 快速覆盖（冲刺期开始）', weekdayTask:'看王牌陈固收精讲视频（重点：久期/凸性），每天1-2讲',   weekendTask:'完成固收全部LES练习题，整理久期公式',        strategy:'快速覆盖' },
+  { week:18, phase:2, subject:'Ethics',  focus:'道德 — 快速覆盖与案例练习',         weekdayTask:'每天做5-10道道德案例题（LES），培养道德直觉',          weekendTask:'完成道德全部LES练习，整理七大准则思维导图',  strategy:'案例驱动' },
+  { week:19, phase:2, subject:'Review',  focus:'打包学习：PM + Economics + AI + Derivatives', weekdayTask:'每天看1个科目串讲视频（PM/Econ/AI/Deriv轮换）',weekendTask:'完成这4个科目的LES练习题（打包处理）',       strategy:'快速覆盖' },
+  { week:20, phase:2, subject:'Review',  focus:'全科串联复习',                      weekdayTask:'看高顿串讲班视频，每天1-2讲',                          weekendTask:'完成串讲班，整理全科知识框架思维导图',       strategy:'知识串联' },
+  { week:21, phase:3, subject:'Mock',    focus:'第一次全真模拟考试',                weekdayTask:'复盘模考错题，针对性回归知识点（每天1h）',             weekendTask:'完成CFA Institute官方模考第一套（180题）',   strategy:'模考冲刺' },
+  { week:22, phase:3, subject:'Mock',    focus:'第二次全真模拟考试',                weekdayTask:'复盘模考错题，重点复习弱项（每天1h）',                 weekendTask:'完成CFA Institute官方模考第二套',            strategy:'模考冲刺' },
+  { week:23, phase:3, subject:'Review',  focus:'高顿押题冲刺',                      weekdayTask:'看高顿考前干货梳理（每天1h）',                         weekendTask:'完成高顿王者百题或押题密卷',                 strategy:'押题冲刺' },
+  { week:24, phase:3, subject:'Review',  focus:'最终复盘与巩固',                    weekdayTask:'每天重做模考错题（独立作答，每天1h）',                 weekendTask:'背诵核心公式表，重点复习道德手册',           strategy:'最终巩固' },
+  { week:25, phase:3, subject:'Review',  focus:'考前调整',                          weekdayTask:'轻度复习，回顾公式表（每天30分钟）',                   weekendTask:'确认考场，保证充足睡眠',                     strategy:'考前调整' },
+];
+
+const SUBJECT_CHECKLIST = {
+  FSA:['三大报表结构与联系（LES练习完成）','比率分析（流动性/盈利能力/偿债能力/效率）','存货分析（FIFO/LIFO/加权平均）','长期资产（折旧方法/资产减值）','所得税（递延税资产/负债）','非流动负债（债券摊销/租赁）','财务报告质量（盈余管理识别）','考纲题目详解完成','FSA专项模拟题完成','错题整理完毕'],
+  Equity:['市场效率（EMH三种形式）','证券市场结构（订单类型/交易机制）','行业分析（生命周期/Porter五力）','DDM估值模型（Gordon Growth）','FCFE估值模型','相对估值法（P/E / P/B / EV/EBITDA）','考纲题目详解完成','Equity专项模拟题完成','错题整理完毕'],
+  QM:['概率论基础（条件概率/贝叶斯）','统计推断（置信区间/中心极限定理）','假设检验（T/F/卡方检验）','简单线性回归（系数解读/R²）','时间序列分析（AR模型）','机器学习基础','考纲题目详解完成','QM专项模拟题完成','错题整理完毕'],
+  Corp:['资本预算（NPV/IRR/Payback Period）','资本结构（MM定理有无税）','公司治理（股东权益保护/ESG）','营运资金管理','股利政策','LES练习题全部完成','考纲题目详解完成','错题整理完毕'],
+  FI:['债券定价与收益率（YTM/CY/BEY）','利率期限结构（即期/远期利率）','久期与凸性（Modified/Effective Duration）','信用分析（信用评级/信用利差）','资产支持证券（MBS/CDO）','LES练习题全部完成','错题整理完毕'],
+  Ethics:['职业准则 I：专业精神','职业准则 II：资本市场诚信','职业准则 III：对客户的职责','职业准则 IV：对雇主的职责','职业准则 V：投资分析与建议','职业准则 VI：利益冲突','职业准则 VII：CFA会员责任','GIPS全球投资绩效标准','道德案例分析练习（20+题）','LES练习题全部完成'],
+  Economics:['微观经济学（供需/弹性/市场结构）','宏观经济学（GDP/通胀/就业）','货币政策与财政政策','汇率（购买力平价/利率平价）','LES练习题全部完成','错题整理完毕'],
+  Derivatives:['远期合约定价','期货合约（定价/对冲）','期权定价（Put-Call Parity/Binomial）','互换（利率互换/货币互换）','LES练习题全部完成','错题整理完毕'],
+  AI:['私募股权（PE/VC/LBO）','对冲基金（策略分类/风险）','房地产投资（REIT/直接投资）','LES练习题全部完成','错题整理完毕'],
+  PM:['现代投资组合理论（MPT）','资本市场线（CML）与证券市场线（SML）','CAPM模型','风险调整后收益（Sharpe/Treynor/Alpha）','LES练习题全部完成','错题整理完毕'],
+};
+
+// =============================================
+//  STATE
+// =============================================
+let state = { logs:[], checklist:{}, currentWeek:1, currentMonth:{year:2026,month:2} };
+
+function loadState() {
+  try { const s=localStorage.getItem('cfa_v3'); if(s){const p=JSON.parse(s);state.logs=p.logs||[];state.checklist=p.checklist||{};} } catch(e){}
+  const today=new Date();
+  const w=Math.floor((today-PLAN_START)/(7*24*3600*1000))+1;
+  state.currentWeek=Math.max(1,Math.min(25,w));
+  state.currentMonth={year:today.getFullYear(),month:today.getMonth()};
+}
+function saveState(){try{localStorage.setItem('cfa_v3',JSON.stringify({logs:state.logs,checklist:state.checklist}));}catch(e){}}
+
+function getTotalHours(){return state.logs.reduce((s,l)=>s+(parseFloat(l.hours)||0),0);}
+function getThisWeekHours(){
+  const today=new Date();
+  const mon=new Date(today);mon.setDate(today.getDate()-today.getDay()+1);mon.setHours(0,0,0,0);
+  const sun=new Date(mon);sun.setDate(mon.getDate()+6);sun.setHours(23,59,59,999);
+  return state.logs.filter(l=>{const d=new Date(l.date);return d>=mon&&d<=sun;}).reduce((s,l)=>s+(parseFloat(l.hours)||0),0);
+}
+function getStreak(){
+  if(!state.logs.length)return 0;
+  const dates=[...new Set(state.logs.map(l=>l.date))].sort().reverse();
+  const today=new Date();today.setHours(0,0,0,0);
+  let streak=0,check=new Date(today);
+  for(let i=0;i<365;i++){
+    const ds=check.toISOString().split('T')[0];
+    if(dates.includes(ds)){streak++;check.setDate(check.getDate()-1);}
+    else if(i===0){check.setDate(check.getDate()-1);}
+    else break;
+  }
+  return streak;
+}
+function getDaysLeft(){const today=new Date();today.setHours(0,0,0,0);return Math.max(0,Math.ceil((EXAM_DATE-today)/(1000*3600*24)));}
+function getCurrentWeekNum(){const w=Math.floor((new Date()-PLAN_START)/(7*24*3600*1000))+1;return Math.max(1,Math.min(25,w));}
+function getWeekDateRange(wn){const s=new Date(PLAN_START);s.setDate(s.getDate()+(wn-1)*7);const e=new Date(s);e.setDate(s.getDate()+6);return{start:s,end:e};}
+function formatDate(d){return`${d.getMonth()+1}月${d.getDate()}日`;}
+function getSubjectColor(id){const s=SUBJECTS.find(x=>x.id===id);return s?s.color:'#6b7280';}
+function getChecklistProgress(id){const items=SUBJECT_CHECKLIST[id]||[];if(!items.length)return 0;const c=items.filter((_,i)=>state.checklist[`${id}_${i}`]).length;return Math.round(c/items.length*100);}
+function getHoursForDate(ds){return state.logs.filter(l=>l.date===ds).reduce((s,l)=>s+(parseFloat(l.hours)||0),0);}
+function getPriorityBadge(p){const m={critical:'badge-red',high:'badge-orange',medium:'badge-blue',low:'badge-green'};const l={critical:'最高优先',high:'高优先',medium:'中等',low:'维持'};return`<span class="badge ${m[p]||'badge-gray'}">${l[p]||p}</span>`;}
+
+// =============================================
+//  TAB SWITCHING
+// =============================================
+function switchTab(name){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  const tabs=['dashboard','timeanalysis','weekly','monthly','log','subjects','plan'];
+  const idx=tabs.indexOf(name);
+  if(idx>=0)document.querySelectorAll('.nav-tab')[idx].classList.add('active');
+  if(name==='dashboard')renderDashboard();
+  if(name==='timeanalysis')renderTimeAnalysis();
+  if(name==='weekly')renderWeekly();
+  if(name==='monthly')renderMonthly();
+  if(name==='log')renderLogTable();
+  if(name==='subjects')renderSubjects();
+  if(name==='plan')renderPlan();
+}
+
+// =============================================
+//  DASHBOARD
+// =============================================
+let scoreChartInst=null,weekChartInst=null;
+
+function renderDashboard(){
+  const totalHours=getTotalHours();
+  const weekHours=getThisWeekHours();
+  const curWeek=getCurrentWeekNum();
+  const daysLeft=getDaysLeft();
+  const weekTarget=getWeekTarget(curWeek);
+  const isSprint=new Date()>=SPRINT_START;
+
+  document.getElementById('stat-total-hours').textContent=totalHours.toFixed(1);
+  document.getElementById('stat-this-week').textContent=weekHours.toFixed(1);
+  document.getElementById('stat-streak').textContent=getStreak();
+  document.getElementById('stat-current-week').textContent=`第${curWeek}周`;
+  document.getElementById('stat-days-left').textContent=daysLeft;
+  document.getElementById('stat-week-target-label').textContent=`目标 ${weekTarget}h/周`;
+  document.getElementById('stat-pace').textContent=isSprint?'冲刺期':'普通期';
+  document.getElementById('stat-pace-sub').textContent=isSprint?'工作日1h/周末2.5h':'工作日0.5h/周末1h';
+  document.getElementById('countdown-days').textContent=daysLeft;
+
+  const overallPct=Math.min(100,Math.round(totalHours/157*100));
+  document.getElementById('overall-pct').textContent=overallPct+'%';
+  document.getElementById('overall-bar').style.width=overallPct+'%';
+  const weekPct=Math.min(100,Math.round(weekHours/weekTarget*100));
+  document.getElementById('week-pct').textContent=weekPct+'%';
+  document.getElementById('week-bar').style.width=weekPct+'%';
+  const totalDays=Math.ceil((EXAM_DATE-PLAN_START)/(1000*3600*24));
+  const elapsed=Math.max(0,Math.ceil((new Date()-PLAN_START)/(1000*3600*24)));
+  const timePct=Math.min(100,Math.round(elapsed/totalDays*100));
+  document.getElementById('time-pct').textContent=timePct+'%';
+  document.getElementById('time-bar').style.width=timePct+'%';
+
+  const wp=WEEK_PLANS.find(w=>w.week===Math.min(curWeek,25));
+  const phaseLabel=curWeek<=16?'第一阶段：弱项攻坚':curWeek<=20?'第二阶段：全面覆盖':'第三阶段：冲刺模考';
+  document.getElementById('current-phase-info').innerHTML=wp?`
+    <div style="margin-bottom:10px;"><span class="badge badge-blue" style="font-size:.8rem;padding:3px 9px;">${phaseLabel}</span></div>
+    <div style="font-size:.86rem;color:var(--gray-700);line-height:1.8;">
+      <div><strong>本周主题：</strong>${wp.focus}</div>
+      <div style="margin-top:6px;"><strong>工作日：</strong>${wp.weekdayTask}</div>
+      <div style="margin-top:4px;"><strong>周末：</strong>${wp.weekendTask}</div>
+      <div style="margin-top:8px;padding:8px 10px;background:var(--gray-50);border-radius:6px;font-size:.78rem;">
+        <strong>策略：</strong>${wp.strategy} &nbsp;·&nbsp; <strong>目标：</strong>${isSprint?'工作日1h/天，周末2.5h/天':'工作日0.5h/天，周末1h/天'}
+      </div>
+    </div>`:'';
+
+  const tbody=document.getElementById('subject-overview-table');
+  tbody.innerHTML=SUBJECTS.map(s=>{
+    const progress=getChecklistProgress(s.id);
+    const loggedH=state.logs.filter(l=>l.subject===s.id).reduce((sum,l)=>sum+(parseFloat(l.hours)||0),0);
+    const scoreColor=s.lastScore>=70?'var(--success)':s.lastScore>=60?'var(--warning)':'var(--danger)';
+    return`<tr>
+      <td><strong>${s.name}</strong><div style="font-size:.72rem;color:var(--gray-500);">${s.nameEn}</div></td>
+      <td>${s.weight}</td>
+      <td><span style="color:${scoreColor};font-weight:700;">${s.lastScore}%</span></td>
+      <td>${getPriorityBadge(s.priority)}</td>
+      <td><strong>${s.allocHours}h</strong><div style="font-size:.7rem;color:var(--gray-500);">已学${loggedH.toFixed(1)}h</div></td>
+      <td style="min-width:120px;">
+        <div class="progress-bar" style="height:5px;"><div class="progress-fill fill-blue" style="width:${progress}%;background:${s.color};"></div></div>
+        <div style="font-size:.7rem;color:var(--gray-500);margin-top:2px;">${progress}%</div>
+      </td>
+      <td>${progress===100?'<span class="badge badge-green">✓ 完成</span>':progress>0?'<span class="badge badge-orange">进行中</span>':'<span class="badge badge-gray">未开始</span>'}</td>
+    </tr>`;
+  }).join('');
+
+  // Score chart
+  const ctx1=document.getElementById('scoreChart').getContext('2d');
+  if(scoreChartInst)scoreChartInst.destroy();
+  scoreChartInst=new Chart(ctx1,{type:'bar',data:{labels:SUBJECTS.map(s=>s.nameEn),datasets:[{label:'上次得分率(%)',data:SUBJECTS.map(s=>s.lastScore),backgroundColor:SUBJECTS.map(s=>s.lastScore>=70?'#16a34a':s.lastScore>=60?'#d97706':'#dc2626'),borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{min:0,max:100,ticks:{callback:v=>v+'%',font:{size:10}},grid:{color:'#f3f4f6'}},x:{ticks:{font:{size:9}},grid:{display:false}}}}});
+
+  // Week chart
+  const ctx2=document.getElementById('weekChart').getContext('2d');
+  if(weekChartInst)weekChartInst.destroy();
+  const days=[],hours=[];
+  for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);d.setHours(0,0,0,0);const ds=d.toISOString().split('T')[0];days.push(['日','一','二','三','四','五','六'][d.getDay()]);hours.push(getHoursForDate(ds));}
+  weekChartInst=new Chart(ctx2,{type:'bar',data:{labels:days,datasets:[{label:'学习时长(h)',data:hours,backgroundColor:hours.map(h=>h>0?'#2563a8':'#e5e7eb'),borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{min:0,ticks:{font:{size:10}},grid:{color:'#f3f4f6'}},x:{ticks:{font:{size:11}},grid:{display:false}}}}});
+}
+
+// =============================================
+//  TIME ANALYSIS
+// =============================================
+let availChartInst=null;
+function renderTimeAnalysis(){
+  const ctx=document.getElementById('availableTimeChart').getContext('2d');
+  if(availChartInst)availChartInst.destroy();
+  availChartInst=new Chart(ctx,{
+    type:'bar',
+    data:{
+      labels:['3月','4月','5月','6月','7月','8月'],
+      datasets:[
+        {label:'可用时间(h)',data:[19,19,20.5,29.5,43,26],backgroundColor:['#93c5fd','#93c5fd','#93c5fd','#fbbf24','#f59e0b','#f97316'],borderRadius:4},
+        {label:'目标累计(h)',data:[19,38,58.5,88,131,157],type:'line',borderColor:'#dc2626',backgroundColor:'transparent',borderWidth:2,pointRadius:4,yAxisID:'y1'}
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top',labels:{font:{size:11}}}},scales:{y:{min:0,ticks:{font:{size:10}},grid:{color:'#f3f4f6'},title:{display:true,text:'月度可用时间(h)',font:{size:10}}},y1:{min:0,max:180,position:'right',ticks:{font:{size:10}},grid:{display:false},title:{display:true,text:'累计时间(h)',font:{size:10}}},x:{ticks:{font:{size:11}},grid:{display:false}}}}
+  });
+}
+
+// =============================================
+//  WEEKLY
+// =============================================
+function renderWeekly(){
+  const wp=WEEK_PLANS.find(w=>w.week===state.currentWeek)||WEEK_PLANS[0];
+  const{start,end}=getWeekDateRange(state.currentWeek);
+  const curWeek=getCurrentWeekNum();
+  const isSprint=start>=SPRINT_START;
+  document.getElementById('week-label').textContent=`第 ${state.currentWeek} 周 / 共25周`;
+
+  const phaseLabel=wp.phase===1?'第一阶段：弱项攻坚':wp.phase===2?'第二阶段：全面覆盖':'第三阶段：冲刺模考';
+  const subj=SUBJECTS.find(s=>s.id===wp.subject);
+  const subjColor=subj?subj.color:'#6b7280';
+  const weekTarget=getWeekTarget(state.currentWeek);
+
+  document.getElementById('week-plan-info').innerHTML=`
+    <div style="display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;">
+      <div style="flex:1;min-width:200px;">
+        <div style="display:flex;align-items:center;gap:7px;margin-bottom:7px;">
+          <span style="background:${subjColor};color:white;padding:2px 9px;border-radius:99px;font-size:.76rem;font-weight:700;">${phaseLabel}</span>
+          ${state.currentWeek===curWeek?'<span class="badge badge-blue">本周</span>':''}
+          ${isSprint?'<span class="badge badge-orange">⚡ 冲刺期</span>':''}
+        </div>
+        <div style="font-size:.95rem;font-weight:700;color:var(--gray-800);margin-bottom:5px;">${wp.focus}</div>
+        <div style="font-size:.8rem;color:var(--gray-600);">📅 ${formatDate(start)} — ${formatDate(end)} &nbsp;·&nbsp; 本周目标 <strong>${weekTarget}h</strong></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:260px;">
+        <div style="background:var(--gray-50);border-radius:7px;padding:10px;">
+          <div style="font-size:.7rem;font-weight:700;color:var(--gray-500);text-transform:uppercase;margin-bottom:3px;">工作日 (${isSprint?'1h/天':'30分钟/天'})</div>
+          <div style="font-size:.8rem;color:var(--gray-700);">${wp.weekdayTask}</div>
+        </div>
+        <div style="background:#f0fdf4;border-radius:7px;padding:10px;">
+          <div style="font-size:.7rem;font-weight:700;color:var(--gray-500);text-transform:uppercase;margin-bottom:3px;">周末 (${isSprint?'2-3h/天':'1h/天'})</div>
+          <div style="font-size:.8rem;color:var(--gray-700);">${wp.weekendTask}</div>
+        </div>
+      </div>
+    </div>`;
+
+  const dayNames=['周一','周二','周三','周四','周五','周六','周日'];
+  const dayGrid=document.getElementById('day-grid');
+  dayGrid.innerHTML='';
+  const today=new Date();today.setHours(0,0,0,0);
+  for(let i=0;i<7;i++){
+    const d=new Date(start);d.setDate(start.getDate()+i);
+    const ds=d.toISOString().split('T')[0];
+    const isToday=d.getTime()===today.getTime();
+    const isWeekend=i>=5;
+    const isSpr=d>=SPRINT_START;
+    const loggedH=getHoursForDate(ds);
+    const target=getDayTarget(d);
+    const taskText=isWeekend?wp.weekendTask:wp.weekdayTask;
+    const card=document.createElement('div');
+    card.className=`day-card${isToday?' today':''}${isWeekend?' weekend':''}${isSpr?' sprint':''}`;
+    card.innerHTML=`
+      <div class="day-name">${dayNames[i]}</div>
+      <div class="day-date">${d.getMonth()+1}/${d.getDate()}</div>
+      <div class="day-task">${taskText.substring(0,55)}${taskText.length>55?'…':''}</div>
+      <div class="day-target ${isSpr?'sprint':'normal'}">目标${target}h ${loggedH>0?`· 已记录${loggedH.toFixed(1)}h`:''}</div>
+      <div class="day-log">
+        <input type="number" id="day-input-${ds}" min="0" max="12" step="0.25" value="${loggedH>0?loggedH:''}" placeholder="0">
+        <label>h</label>
+        <button class="save-btn" onclick="quickLog('${ds}','${wp.subject}')">保存</button>
+      </div>`;
+    dayGrid.appendChild(card);
+  }
+
+  document.getElementById('week-resources').innerHTML=`
+    <div style="font-size:.85rem;color:var(--gray-700);">
+      <strong>📚 本周推荐资源：</strong>
+      <div style="margin-top:7px;padding:9px 12px;background:var(--gray-50);border-radius:6px;line-height:1.8;">${getWeekResources(wp)}</div>
+      <div style="margin-top:8px;padding:8px 12px;background:#fffbeb;border-radius:6px;font-size:.8rem;color:#92400e;">
+        <strong>⚡ 本周策略：${wp.strategy}</strong> — ${getStrategyTip(wp.strategy)}
+      </div>
+    </div>`;
+}
+
+function getWeekResources(wp){
+  const map={
+    FSA:'高顿 FSA 精讲班（王牌陈，79讲）；CFA Institute LES 练习题（FSA 对应章节）',
+    Equity:'高顿 Equity 精讲班（Wen老师，65讲）；CFA Institute LES 练习题（Equity 对应章节）',
+    QM:'高顿 QM 精讲班（王牌陈，73讲）；CFA Institute LES 练习题（QM 对应章节）',
+    Corp:'高顿 Corp. 精讲班（Zion，60讲）；CFA Institute LES 练习题（Corp. 对应章节）',
+    FI:'高顿 FI 精讲班（王牌陈，92讲）；CFA Institute LES 练习题（FI 对应章节）',
+    Ethics:'高顿 Ethics 精讲班（王牌陈/Veronica）；CFA Institute 道德手册案例',
+    Mock:'CFA Institute 官方模拟考试（候选人门户）',
+    Review:'高顿串讲班（12讲）；高顿考前干货梳理；高顿王者百题',
+  };
+  return map[wp.subject]||'CFA Institute LES 练习题；高顿对应科目精讲班';
+}
+
+function getStrategyTip(s){
+  const m={'以题代学':'直接做LES练习题，遇到错题才返回视频查看对应知识点，最大化利用碎片时间','复盘巩固':'重做所有错题，确认真正理解而非机械记忆','快速覆盖':'只看串讲班或精讲班重点章节，不追求全面，完成LES练习题即可','案例驱动':'道德题目靠感觉，每天做5-10道案例题培养直觉','知识串联':'将各科目知识点连接成整体框架，理解相互关系','模考冲刺':'严格模拟考试环境，复盘时间是做题时间的2倍','押题冲刺':'集中在高频考点，不追求覆盖所有知识点','最终巩固':'只重做错题，不引入新内容','考前调整':'保持状态，不做新题，保证睡眠'};
+  return m[s]||'高效利用时间，专注核心考点';
+}
+
+function changeWeek(d){state.currentWeek=Math.max(1,Math.min(25,state.currentWeek+d));renderWeekly();}
+function goToCurrentWeek(){state.currentWeek=getCurrentWeekNum();renderWeekly();}
+
+function quickLog(ds,subject){
+  const input=document.getElementById(`day-input-${ds}`);
+  const hours=parseFloat(input.value);
+  if(!hours||hours<=0){showToast('请输入有效时长',false);return;}
+  state.logs=state.logs.filter(l=>!(l.date===ds&&l.source==='quick'));
+  state.logs.push({id:Date.now(),date:ds,subject,hours,note:'每日快速记录',source:'quick'});
+  saveState();showToast(`✓ 已记录 ${hours}h`,true);renderWeekly();
+}
+
+// =============================================
+//  MONTHLY
+// =============================================
+let monthChartInst=null;
+function renderMonthly(){
+  const{year,month}=state.currentMonth;
+  const monthNames=['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+  document.getElementById('month-label').textContent=`${year}年${monthNames[month]}`;
+  const firstDay=new Date(year,month,1);
+  const lastDay=new Date(year,month+1,0);
+  const startDow=(firstDay.getDay()+6)%7;
+  const today=new Date();today.setHours(0,0,0,0);
+  const cal=document.getElementById('month-calendar');
+  const dh=['一','二','三','四','五','六','日'];
+  cal.innerHTML=dh.map(d=>`<div class="month-header">${d}</div>`).join('');
+  for(let i=0;i<startDow;i++)cal.innerHTML+='<div class="month-day empty"></div>';
+  for(let d=1;d<=lastDay.getDate();d++){
+    const date=new Date(year,month,d);
+    const ds=date.toISOString().split('T')[0];
+    const hrs=getHoursForDate(ds);
+    const isToday=date.getTime()===today.getTime();
+    cal.innerHTML+=`<div class="month-day ${isToday?'today':''} ${hrs>0?'has-log':''}" onclick="switchTab('log')"><span class="day-num">${d}</span>${hrs>0?`<span class="day-hrs">${hrs.toFixed(1)}h</span>`:''}</div>`;
+  }
+  const monthLogs=state.logs.filter(l=>{const d=new Date(l.date);return d.getFullYear()===year&&d.getMonth()===month;});
+  const monthHours=monthLogs.reduce((s,l)=>s+(parseFloat(l.hours)||0),0);
+  const studyDays=new Set(monthLogs.map(l=>l.date)).size;
+  const bySubject={};
+  monthLogs.forEach(l=>{bySubject[l.subject]=(bySubject[l.subject]||0)+(parseFloat(l.hours)||0);});
+  // Available hours for this month (approximate)
+  const availMap={3:19,4:19,5:20.5,6:29.5,7:43,8:26};
+  const avail=availMap[month+1]||0;
+  document.getElementById('month-stats').innerHTML=`
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px;">
+      <div style="background:var(--gray-50);border-radius:7px;padding:10px;text-align:center;"><div style="font-size:1.6rem;font-weight:800;color:var(--primary);">${monthHours.toFixed(1)}</div><div style="font-size:.74rem;color:var(--gray-500);">已学习(h)</div></div>
+      <div style="background:var(--gray-50);border-radius:7px;padding:10px;text-align:center;"><div style="font-size:1.6rem;font-weight:800;color:var(--success);">${studyDays}</div><div style="font-size:.74rem;color:var(--gray-500);">学习天数</div></div>
+      <div style="background:${avail>0?'#fef3c7':'var(--gray-50)'};border-radius:7px;padding:10px;text-align:center;"><div style="font-size:1.6rem;font-weight:800;color:${avail>0?'#d97706':'var(--gray-400)'};">${avail||'—'}</div><div style="font-size:.74rem;color:var(--gray-500);">本月目标(h)</div></div>
+    </div>
+    <div style="font-size:.8rem;color:var(--gray-600);">
+      ${Object.entries(bySubject).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([s,h])=>`<div style="display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid var(--gray-100);"><span>${s}</span><span style="font-weight:600;">${h.toFixed(1)}h</span></div>`).join('')||'<div style="color:var(--gray-400);text-align:center;padding:10px;">本月暂无记录</div>'}
+    </div>`;
+  const ctx=document.getElementById('monthChart').getContext('2d');
+  if(monthChartInst)monthChartInst.destroy();
+  const dl=[],dh2=[];
+  for(let d=1;d<=lastDay.getDate();d++){const date=new Date(year,month,d);const ds=date.toISOString().split('T')[0];dl.push(d);dh2.push(getHoursForDate(ds));}
+  monthChartInst=new Chart(ctx,{type:'bar',data:{labels:dl,datasets:[{label:'每日学习时长',data:dh2,backgroundColor:'#2563a8',borderRadius:2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{min:0,ticks:{font:{size:9}},grid:{color:'#f3f4f6'}},x:{ticks:{font:{size:8},maxTicksLimit:15},grid:{display:false}}}}});
+}
+function changeMonth(d){let{year,month}=state.currentMonth;month+=d;if(month>11){month=0;year++;}if(month<0){month=11;year--;}state.currentMonth={year,month};renderMonthly();}
+
+// =============================================
+//  LOG
+// =============================================
+function addLog(){
+  const date=document.getElementById('log-date').value;
+  const subject=document.getElementById('log-subject').value;
+  const hours=parseFloat(document.getElementById('log-hours').value);
+  const note=document.getElementById('log-note').value.trim();
+  if(!date){showToast('请选择日期',false);return;}
+  if(!hours||hours<=0){showToast('请输入有效时长',false);return;}
+  state.logs.push({id:Date.now(),date,subject,hours,note,source:'manual'});
+  state.logs.sort((a,b)=>b.date.localeCompare(a.date));
+  saveState();showToast(`✓ 已记录 ${subject} ${hours}h`,true);
+  document.getElementById('log-hours').value='';
+  document.getElementById('log-note').value='';
+  renderLogTable();
+}
+function deleteLog(id){state.logs=state.logs.filter(l=>l.id!==id);saveState();renderLogTable();showToast('已删除',false);}
+function renderLogTable(){
+  const filter=document.getElementById('filter-subject').value;
+  const logs=state.logs.filter(l=>!filter||l.subject===filter);
+  const tbody=document.getElementById('log-table-body');
+  const empty=document.getElementById('log-empty');
+  if(!logs.length){tbody.innerHTML='';empty.style.display='block';return;}
+  empty.style.display='none';
+  tbody.innerHTML=logs.map(l=>`<tr><td>${l.date}</td><td><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${getSubjectColor(l.subject)};margin-right:5px;"></span>${l.subject}</td><td><strong>${parseFloat(l.hours).toFixed(1)}h</strong></td><td style="color:var(--gray-600);">${l.note||'—'}</td><td><button class="btn btn-danger btn-sm" onclick="deleteLog(${l.id})">删除</button></td></tr>`).join('');
+}
+function exportCSV(){const h='Date,Subject,Hours,Note\n';const r=state.logs.map(l=>`${l.date},${l.subject},${l.hours},"${(l.note||'').replace(/"/g,'""')}"`).join('\n');const b=new Blob([h+r],{type:'text/csv;charset=utf-8;'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download='cfa_study_log.csv';a.click();URL.revokeObjectURL(u);}
+
+// =============================================
+//  SUBJECTS
+// =============================================
+function renderSubjects(){
+  const grid=document.getElementById('subject-grid');
+  grid.innerHTML=SUBJECTS.map(s=>{
+    const items=SUBJECT_CHECKLIST[s.id]||[];
+    const progress=getChecklistProgress(s.id);
+    const loggedH=state.logs.filter(l=>l.subject===s.id).reduce((sum,l)=>sum+(parseFloat(l.hours)||0),0);
+    return`<div class="subject-card">
+      <div class="subject-card-header" style="background:${s.color};">
+        <h3>${s.name} (${s.nameEn})</h3>
+        <div class="weight">${s.weight} · 上次${s.lastScore}% · ${getPriorityBadge(s.priority)} · 分配${s.allocHours}h</div>
+      </div>
+      <div class="subject-card-body">
+        <div class="resource"><strong>备考周次：</strong>第 ${s.weeks} 周 · 已学 ${loggedH.toFixed(1)}h / ${s.allocHours}h</div>
+        <div class="progress-wrap" style="margin:7px 0;">
+          <div class="progress-label"><span style="font-size:.76rem;">任务完成度</span><span style="font-size:.76rem;">${progress}%</span></div>
+          <div class="progress-bar"><div class="progress-fill fill-blue" style="width:${progress}%;background:${s.color};"></div></div>
+        </div>
+        <div class="subject-check-list">
+          ${items.map((item,i)=>{const checked=!!state.checklist[`${s.id}_${i}`];return`<div class="check-item"><input type="checkbox" id="chk_${s.id}_${i}" ${checked?'checked':''} onchange="toggleCheck('${s.id}',${i},this.checked)"><label for="chk_${s.id}_${i}" class="${checked?'done':''}">${item}</label></div>`;}).join('')}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function toggleCheck(id,index,checked){
+  state.checklist[`${id}_${index}`]=checked;saveState();
+  const label=document.querySelector(`label[for="chk_${id}_${index}"]`);
+  if(label)label.className=checked?'done':'';
+}
+
+// =============================================
+//  PLAN
+// =============================================
+function renderPlan(){
+  const curWeek=getCurrentWeekNum();
+  const phases=[
+    {num:1,title:'第一阶段：弱项攻坚（以题代学）',dates:'2026年3月2日 — 6月14日',weeks:'第1-16周',color:'#dc2626',endWeek:16},
+    {num:2,title:'第二阶段：全面覆盖（快速扫荡）',dates:'2026年6月15日 — 7月19日',weeks:'第17-20周',color:'#2563a8',endWeek:20},
+    {num:3,title:'第三阶段：冲刺模考（检验成果）',dates:'2026年7月20日 — 8月17日',weeks:'第21-25周',color:'#16a34a',endWeek:25},
+  ];
+  const phaseItems={
+    1:[
+      {weeks:'第1-5周',subject:'FSA',task:'财务报表分析 — 以题代学，直接做LES练习题，遇错题看王牌陈视频（79讲）'},
+      {weeks:'第6-9周',subject:'Equity',task:'权益投资 — 以题代学，直接做LES练习题，遇错题看Wen老师视频（65讲）'},
+      {weeks:'第10-12周',subject:'QM',task:'数量方法 — 以题代学，直接做LES练习题，遇错题看王牌陈视频（73讲）'},
+      {weeks:'第13-14周',subject:'Corp',task:'公司发行人 — 以题代学，直接做LES练习题，遇错题看Zion视频（60讲）'},
+      {weeks:'第15-16周',subject:'Review',task:'弱项第一轮复盘 — 重做FSA/Equity/QM/Corp所有错题，完成专项模拟题'},
+    ],
+    2:[
+      {weeks:'第17周',subject:'FI',task:'固定收益 — 快速过王牌陈精讲视频（重点：久期/凸性），完成LES练习题'},
+      {weeks:'第18周',subject:'Ethics',task:'道德 — 每天做案例题，完成全部LES练习，整理七大准则思维导图'},
+      {weeks:'第19周',subject:'Review',task:'打包学习 — PM/Economics/AI/Derivatives，每科看串讲+完成LES练习'},
+      {weeks:'第20周',subject:'Review',task:'全科串联 — 看高顿串讲班，整理全科知识框架思维导图'},
+    ],
+    3:[
+      {weeks:'第21-22周',subject:'Mock',task:'官方全真模考 — 完成CFA Institute官方两套模考，花80%时间复盘错题'},
+      {weeks:'第23-24周',subject:'Review',task:'高顿押题冲刺 — 完成王者百题/押题密卷，重做所有模考错题'},
+      {weeks:'第25周',subject:'Review',task:'考前调整 — 轻度复习公式表，确认考场，保证充足睡眠'},
+    ],
+  };
+  const tl=document.getElementById('phase-timeline');
+  tl.innerHTML=phases.map(p=>{
+    const isDone=curWeek>p.endWeek;
+    const isActive=curWeek<=p.endWeek&&(p.num===1||curWeek>phases[p.num-2]?.endWeek);
+    const items=(phaseItems[p.num]||[]).map(item=>`
+      <div style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px solid var(--gray-100);">
+        <span style="background:${getSubjectColor(item.subject)};color:white;padding:1px 6px;border-radius:4px;font-size:.7rem;font-weight:700;white-space:nowrap;margin-top:1px;">${item.subject}</span>
+        <div>
+          <span style="font-size:.74rem;font-weight:600;color:var(--gray-500);">${item.weeks}</span>
+          <div style="font-size:.8rem;color:var(--gray-700);">${item.task}</div>
+        </div>
+      </div>`).join('');
+    return`<div class="phase-item">
+      <div class="phase-dot ${isDone?'done':isActive?'active':'pending'}"></div>
+      <div>
+        <div class="phase-title" style="color:${p.color};">${p.title}</div>
+        <div class="phase-dates">${p.dates} · ${p.weeks} · ${isDone?'✅ 已完成':isActive?'⚡ 进行中':'⏳ 待开始'}</div>
+        <div style="background:var(--gray-50);border-radius:7px;padding:10px;margin-top:5px;">${items}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// =============================================
+//  TOAST
+// =============================================
+function showToast(msg,success=true){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.className=`toast ${success?'success':''} show`;
+  setTimeout(()=>t.className='toast',2500);
+}
+
+// =============================================
+//  INIT
+// =============================================
+window.addEventListener('DOMContentLoaded',()=>{
+  loadState();
+  // Set today's date in log form
+  const today=new Date().toISOString().split('T')[0];
+  document.getElementById('log-date').value=today;
+  // Render initial tab
+  renderDashboard();
+  renderTimeAnalysis();
+});
+</script>
+</body>
+</html>
